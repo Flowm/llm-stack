@@ -46,5 +46,5 @@ Models are configured in `bifrost_config.json` and addressed as `provider/model`
 1. Copy the default config `cp env.default .env` and `cp anythingllm.env.default .anythingllm.env`
 1. Edit `.env` and add the relevant API keys, a `BIFROST_VIRTUAL_KEY` (must start with `sk-bf-`),
    `BIFROST_ENCRYPTION_KEY` and the Bifrost dashboard credentials
-1. Start the Docker Compose configuration: `docker-compose up`
+1. Start the Docker Compose configuration: `docker compose up`
 1. Access the Bifrost dashboard at `http://localhost:3000`
