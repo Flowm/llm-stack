@@ -25,12 +25,11 @@
 	}
 }
 
-http://bifrost.{$FQDN} :3000 {
+http://bifrost.{$FQDN} http://litellm.{$FQDN} :3000 {
 	import default
 
 	reverse_proxy http://bifrost:8080 {
 		import default_proxy_config
-		# Authorization is left untouched so the dashboard login keeps working
 		header_up x-bf-vk "{$BIFROST_VIRTUAL_KEY}"
 	}
 }
