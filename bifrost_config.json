@@ -47,7 +47,8 @@
       ],
       "network_config": {
         "default_request_timeout_in_seconds": 600,
-        "max_retries": 2
+        "max_retries": 2,
+        "allow_private_network": true
       }
     }
   },
