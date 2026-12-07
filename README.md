@@ -6,28 +6,25 @@ An all-in-one Docker Compose config for providing access to local and external L
 
 * [Caddy](https://github.com/caddyserver/caddy): Acts as central entrypoint for the whole stack
 * [Ollama](https://github.com/ollama/ollama): Provides access to local LLM models
-* [LiteLLM](https://github.com/BerriAI/litellm): OpenAI compatible API proxy for local Ollama provided models and upstream models
+* [Bifrost](https://github.com/maximhq/bifrost): OpenAI compatible AI gateway for local Ollama provided models and upstream models
 * Multiple ChatGPT-style web interfaces for interacting with the LLM models
 
 ### Models
 
+Models are configured in `bifrost_config.json` and addressed as `provider/model`.
+
 * Local (via [Ollama](https://ollama.com/search))
-    * local-google-gemma3
-    * local-llama3-8b
-    * local-qwen3-30b
-* [OpenAI](https://platform.openai.com/docs/models)
-    * openai-gpt-4-turbo
-    * openai-gpt-4o
-    * openai-o3
-    * openai-o4-mini
-* [Google](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versioning)
-    * google-gemini-1.5-pro
+    * ollama/gemma4:26b
+    * ollama/llama3.1:8b
+    * ollama/qwen3.5:27b
+    * ollama/gpt-oss:20b
+* [OpenAI](https://developers.openai.com/api/docs/models)
+    * openai/gpt-5.4
+    * openai/gpt-5.4-mini
+    * openai/gpt-5.4-nano
 * [Anthropic](https://docs.anthropic.com/claude/docs/models-overview)
-    * anthropic-claude-3-7-sonnet
-    * anthropic-claude-4-0-sonnet
-* [Groq](https://console.groq.com/docs/models)
-    * groq-llama-3.3-70b
-    * groq-llama-4-maverick
+    * anthropic/claude-opus-4-6
+    * anthropic/claude-sonnet-4-6
 
 ### Chat Frontends
 
@@ -46,6 +43,7 @@ An all-in-one Docker Compose config for providing access to local and external L
 
 1. Clone this repository
 1. Copy the default config `cp env.default .env` and `cp anythingllm.env.default .anythingllm.env`
-1. Edit `.env` and add the relevant API keys
+1. Edit `.env` and add the relevant API keys, a `BIFROST_VIRTUAL_KEY` (must start with `sk-bf-`),
+   `BIFROST_ENCRYPTION_KEY` and the Bifrost dashboard credentials
 1. Start the Docker Compose configuration: `docker-compose up`
-1. Access the Caddy webserver at `http://localhost:3000`
+1. Access the Bifrost dashboard at `http://localhost:3000`

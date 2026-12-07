@@ -1,0 +1,81 @@
+{
+  "$schema": "https://www.getbifrost.ai/schema",
+  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+  "client": {
+    "enforce_auth_on_inference": true,
+    "logging_headers": ["X-OpenWebUI-User-Email"]
+  },
+  "providers": {
+    "openai": {
+      "keys": [
+        {
+          "name": "openai",
+          "value": "env.OPENAI_API_KEY",
+          "models": ["gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"],
+          "weight": 1.0
+        }
+      ],
+      "network_config": {
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      }
+    },
+    "anthropic": {
+      "keys": [
+        {
+          "name": "anthropic",
+          "value": "env.ANTHROPIC_API_KEY",
+          "models": ["claude-opus-4-6", "claude-sonnet-4-6"],
+          "weight": 1.0
+        }
+      ],
+      "network_config": {
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      }
+    },
+    "ollama": {
+      "keys": [
+        {
+          "name": "ollama",
+          "models": ["gemma4:26b", "llama3.1:8b", "qwen3.5:27b", "gpt-oss:20b"],
+          "weight": 1.0,
+          "ollama_key_config": {
+            "url": "http://ollama:11434"
+          }
+        }
+      ],
+      "network_config": {
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      }
+    }
+  },
+  "governance": {
+    "auth_config": {
+      "is_enabled": true,
+      "admin_username": "env.BIFROST_ADMIN_USERNAME",
+      "admin_password": "env.BIFROST_ADMIN_PASSWORD"
+    },
+    "virtual_keys": [
+      {
+        "id": "vk-llm-stack",
+        "name": "llm-stack",
+        "value": "env.BIFROST_VIRTUAL_KEY",
+        "provider_configs": [
+          { "provider": "openai", "allowed_models": ["*"], "key_ids": ["*"] },
+          { "provider": "anthropic", "allowed_models": ["*"], "key_ids": ["*"] },
+          { "provider": "ollama", "allowed_models": ["*"], "key_ids": ["*"] }
+        ]
+      }
+    ],
+    "budgets": [
+      {
+        "id": "budget-llm-stack",
+        "virtual_key_id": "vk-llm-stack",
+        "max_limit": 100,
+        "reset_duration": "1M"
+      }
+    ]
+  }
+}

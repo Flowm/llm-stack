@@ -17,42 +17,24 @@ services:
     environment:
       - FQDN=$FQDN
       - OPENAI_API_KEY=$OPENAI_API_KEY
-      - LITELLM_MASTER_KEY=$LITELLM_MASTER_KEY
+      - BIFROST_VIRTUAL_KEY=$BIFROST_VIRTUAL_KEY
 
-  litellm:
-    image: ghcr.io/berriai/litellm:v1.83.14-stable@sha256:c81eb79cd4333c6cfe374c0ec929110fd23f0ee5f7fd198855a6fbddc77b83ba
+  bifrost:
+    image: maximhq/bifrost:v2.8.0@sha256:0aabbad1f76822d03071470fc1fdd05957392f5568080b74410f5a852123afc5
     restart: unless-stopped
     volumes:
-      - ./litellm_config.yaml:/app/litellm_config.yaml
-      - $GOOGLE_CREDENTIAL_PATH:/app/google_credentials.json
+      - bifrost_data:/app/data
+      - ./bifrost_config.json:/app/data/config.json:ro
     networks:
       - caddy
-      - database
       - ollama
-    command: ["--config", "/app/litellm_config.yaml", "--port", "4000", "--num_workers", "4"]
     environment:
       - ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/google_credentials.json
-      - GOOGLE_VERTEX_LOCATION=$GOOGLE_VERTEX_LOCATION
-      - GOOGLE_VERTEX_PROJECT=$GOOGLE_VERTEX_PROJECT
-      - GROQ_API_KEY=$GROQ_API_KEY
       - OPENAI_API_KEY=$OPENAI_API_KEY
-      - POSTGRES_DB_URL=postgresql://$DATABASE_USER:$DATABASE_PASS@$DATABASE_HOST:5432/$DATABASE_NAME
-      - LITELLM_MASTER_KEY=$LITELLM_MASTER_KEY
-      - UI_PASSWORD=$LITELLM_UI_PASSWORD
-      - UI_USERNAME=$LITELLM_UI_USERNAME
-
-  database:
-    image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
-    restart: unless-stopped
-    shm_size: 128mb
-    volumes:
-      - postgres_data:/var/lib/postgresql
-    networks:
-      - database
-    environment:
-      - POSTGRES_USER=$DATABASE_USER
-      - POSTGRES_PASSWORD=$DATABASE_PASS
+      - BIFROST_ADMIN_PASSWORD=$BIFROST_ADMIN_PASSWORD
+      - BIFROST_ADMIN_USERNAME=$BIFROST_ADMIN_USERNAME
+      - BIFROST_ENCRYPTION_KEY=$BIFROST_ENCRYPTION_KEY
+      - BIFROST_VIRTUAL_KEY=$BIFROST_VIRTUAL_KEY
 
   ollama:
     image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
@@ -92,11 +74,11 @@ services:
       - DISABLE_TELEMETRY=true
       - DISABLE_VIEW_CHAT_HISTORY=true
       - EMBEDDING_ENGINE=native
-      - LITE_LLM_API_KEY=$LITELLM_MASTER_KEY
-      - LITE_LLM_BASE_PATH=http://litellm:4000
-      - LITE_LLM_MODEL_PREF=openai-gpt-5-4
-      - LITE_LLM_MODEL_TOKEN_LIMIT=16384
-      - LLM_PROVIDER=litellm
+      - GENERIC_OPEN_AI_API_KEY=$BIFROST_VIRTUAL_KEY
+      - GENERIC_OPEN_AI_BASE_PATH=http://bifrost:8080/v1
+      - GENERIC_OPEN_AI_MODEL_PREF=openai/gpt-5.4
+      - GENERIC_OPEN_AI_MODEL_TOKEN_LIMIT=16384
+      - LLM_PROVIDER=generic-openai
       - SIMPLE_SSO_ENABLED=true
       - SIMPLE_SSO_NO_LOGIN=true
       - SIMPLE_SSO_NO_LOGIN_REDIRECT=https://anything.$FQDN/auth
@@ -127,8 +109,8 @@ services:
       - ENABLE_ADMIN_EXPORT=false
       - ENABLE_FORWARD_USER_INFO_HEADERS=true
       - OLLAMA_BASE_URL=http://ollama:11434
-      - OPENAI_API_BASE_URL=http://litellm:4000
-      - OPENAI_API_KEY=$LITELLM_MASTER_KEY
+      - OPENAI_API_BASE_URL=http://bifrost:8080/v1
+      - OPENAI_API_KEY=$BIFROST_VIRTUAL_KEY
       - WEBUI_AUTH_TRUSTED_EMAIL_HEADER=$WEBUI_AUTH_TRUSTED_EMAIL_HEADER
       - WEBUI_AUTH_TRUSTED_NAME_HEADER=$WEBUI_AUTH_TRUSTED_NAME_HEADER
       #- BYPASS_MODEL_ACCESS_CONTROL=true
@@ -139,7 +121,7 @@ services:
     init: true
     environment:
       - OLLAMA_API_BASE_URL=http://ollama:11434/api
-      - OPENAI_API_KEY=$LITELLM_MASTER_KEY
+      - OPENAI_API_KEY=$BIFROST_VIRTUAL_KEY
     networks:
       - caddy
       - ollama
@@ -148,12 +130,11 @@ services:
 
 networks:
   caddy:
-  database:
   ollama:
 volumes:
   anythingllm:
+  bifrost_data:
   caddy_config:
   caddy_data:
-  postgres_data:
   ollama-webui:
   ollama:
