@@ -76,7 +76,7 @@ services:
       - EMBEDDING_ENGINE=native
       - GENERIC_OPEN_AI_API_KEY=$BIFROST_VIRTUAL_KEY
       - GENERIC_OPEN_AI_BASE_PATH=http://bifrost:8080/v1
-      - GENERIC_OPEN_AI_MODEL_PREF=openai/gpt-5.4
+      - GENERIC_OPEN_AI_MODEL_PREF=openai/gpt-6.2-sol
       - GENERIC_OPEN_AI_MODEL_TOKEN_LIMIT=16384
       - LLM_PROVIDER=generic-openai
       - SIMPLE_SSO_ENABLED=true

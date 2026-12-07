@@ -19,12 +19,13 @@ Models are configured in `bifrost_config.json` and addressed as `provider/model`
     * ollama/qwen3.5:27b
     * ollama/gpt-oss:20b
 * [OpenAI](https://developers.openai.com/api/docs/models)
-    * openai/gpt-5.4
-    * openai/gpt-5.4-mini
-    * openai/gpt-5.4-nano
-* [Anthropic](https://docs.anthropic.com/claude/docs/models-overview)
-    * anthropic/claude-opus-4-6
-    * anthropic/claude-sonnet-4-6
+    * openai/gpt-6.2-sol
+    * openai/gpt-6.1-terra
+    * openai/gpt-6-luna
+* [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview)
+    * anthropic/claude-opus-5-5
+    * anthropic/claude-sonnet-5-5
+    * anthropic/claude-haiku-5-5
 
 ### Chat Frontends
 

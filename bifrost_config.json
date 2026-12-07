@@ -11,7 +11,7 @@
         {
           "name": "openai",
           "value": "env.OPENAI_API_KEY",
-          "models": ["gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"],
+          "models": ["gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
           "weight": 1.0
         }
       ],
@@ -25,7 +25,7 @@
         {
           "name": "anthropic",
           "value": "env.ANTHROPIC_API_KEY",
-          "models": ["claude-opus-4-6", "claude-sonnet-4-6"],
+          "models": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
           "weight": 1.0
         }
       ],
